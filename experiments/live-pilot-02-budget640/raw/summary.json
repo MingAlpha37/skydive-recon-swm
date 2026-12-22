@@ -1,0 +1,28 @@
+{
+  "method": "raw",
+  "apprentice": {
+    "tasks": 0
+  },
+  "apprentice_mode": "oracle-seed",
+  "note": "oracle-seed is an execution-only ablation; apprentice metrics are empty/0 and do not measure model learning cost.",
+  "expert": {
+    "tasks": 5,
+    "passed": 1,
+    "pass_rate": 0.2,
+    "mean_partial_score": 0.2,
+    "reason_code_accuracy": 0.0,
+    "valid_json_rate": 0.8,
+    "model_calls": 5,
+    "model_call_rate": 1.0,
+    "mean_prompt_chars_for_model_calls": 1641.2,
+    "total_generation_tokens_reported": 2151,
+    "total_generation_seconds_reported": 404.551,
+    "sum_agent_latency_s": 404.598,
+    "mean_agent_latency_s": 80.9195,
+    "swm_skill_handled": 0,
+    "swm_skill_abstained": 0
+  },
+  "memory_after_apprentice": {
+    "kind": "none"
+  }
+}

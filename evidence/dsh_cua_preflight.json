@@ -1,5 +1,7 @@
 {
   "recorded_at": "2026-12-22T21:10:00+08:00",
+  "rechecked_at": "2026-12-22T21:32:00+08:00",
+  "recheck_result": "sessionLocked still true; permissions still accessibility=false, screenRecording=false; no UI action attempted.",
   "method": "Called cua.getCapabilities() read-only inside DSH cua_run_code; no app/window was opened and no input was sent.",
   "dsh_version": "0.3.0-rc.4",
   "tool_entrypoint": "cua_run_code",

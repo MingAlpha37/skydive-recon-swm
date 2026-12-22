@@ -34,6 +34,7 @@ Read first:
 - [Scope & official source notes](docs/OFFICIAL_SOURCES_AND_SCOPE.md) — exactly what we borrow, what we invent, and why this is not NeoCognition's SWM.
 - [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md) — rules, dataset construction, methods, metrics, oracle-seeded ablation.
 - [DSH / DSH CUA integration](docs/DSH_CUA_INTEGRATION.md) — roles, verified capabilities and blockers.
+- [Deployment notes from our live run](docs/DEPLOYMENT_NOTES.md) — why our Transformers path is slow, how the native-quantized alternatives fit, and runtime caveats.
 - [Pilot results & limitations](docs/RESULTS.md) — what we actually ran.
 
 ---
@@ -90,7 +91,7 @@ Invoke-RestMethod http://127.0.0.1:18080/health
 $env:PYTHONPATH = "$PWD/src"
 python -m swm_repro.cli run --backend inkling --base-url http://127.0.0.1:18080 `
   --apprentice-mode oracle-seed --expert-ids exp-001,exp-005,exp-008,exp-018,exp-019,exp-022,exp-023,exp-024 `
-  --methods raw notes swm_assist swm_program --max-new-tokens 180 --effort none --out runs/live-pilot
+  --methods raw notes swm_assist swm_program --max-new-tokens 640 --effort none --out runs/live-pilot
 ```
 
 The gateway is only a base-model endpoint; it has **no agent tools, no SWM, no mouse/keyboard control**. Older notes on the base model's official capabilities/caveats and our deployment can be read in the companion research notes (not required to use this repo).
@@ -131,4 +132,3 @@ experiments/            our recorded pilot artifacts (copied back from server)
 ## License and names
 
 Our original code is MIT (see [LICENSE](LICENSE)). Inkling 2 Mini, Thinking Machines Lab, NeoCognition, ApprenticeBench, OpenAI Skydive, DSH and DSH CUA are names of their respective owners; no affiliation or endorsement is claimed. Third-party weights/models/benchmarks remain under their own terms and are not redistributed here.
-

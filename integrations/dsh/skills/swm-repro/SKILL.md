@@ -24,7 +24,7 @@ The gateway only exposes the bare open-weight Inkling 2 Mini. It is a functional
 $env:PYTHONPATH = "<repo>/src"
 python -m swm_repro.cli stats
 python -m swm_repro.cli run --backend mock --out runs/mock-smoke
-python -m swm_repro.cli run --backend inkling --base-url http://127.0.0.1:18080 --apprentice-mode oracle-seed --expert-ids exp-001,exp-005,exp-022 --out runs/live-small --max-new-tokens 180
+python -m swm_repro.cli run --backend inkling --base-url http://127.0.0.1:18080 --apprentice-mode oracle-seed --expert-ids exp-005,exp-018,exp-022,exp-024 --out runs/live-small --max-new-tokens 640
 ```
 
 Artifacts to inspect:
