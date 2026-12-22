@@ -1,0 +1,14 @@
+{
+  "registry": {
+    "process_bill_v1": {
+      "kind": "programmatic skill",
+      "entrypoint": "swm_repro.skills:process_bill_v1",
+      "requires": [
+        "knowledge",
+        "ledger"
+      ],
+      "description": "Apply learned vendor/duplicate/PO/receiving/account/tax/approval rules; abstain on missing knowledge."
+    }
+  },
+  "runs": []
+}

@@ -1,0 +1,185 @@
+{
+  "registry": {
+    "process_bill_v1": {
+      "kind": "programmatic skill",
+      "entrypoint": "swm_repro.skills:process_bill_v1",
+      "requires": [
+        "knowledge",
+        "ledger"
+      ],
+      "description": "Apply learned vendor/duplicate/PO/receiving/account/tax/approval rules; abstain on missing knowledge."
+    }
+  },
+  "runs": [
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-001",
+      "handled": true,
+      "applied_rules": [
+        "vendor_approved",
+        "not_duplicate",
+        "receiving_ok_or_below_threshold",
+        "approval_tier",
+        "category_account",
+        "category_tax"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      }
+    },
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-005",
+      "handled": true,
+      "applied_rules": [
+        "vendor_approved",
+        "not_duplicate",
+        "receiving_not_required_category",
+        "approval_tier",
+        "category_account",
+        "category_tax"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      }
+    },
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-008",
+      "handled": true,
+      "applied_rules": [
+        "vendor_approved",
+        "not_duplicate",
+        "po_exempt_category",
+        "approval_tier",
+        "category_account",
+        "category_tax"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "approve",
+        "expense_account": "6300_UTILITIES",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      }
+    },
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-018",
+      "handled": true,
+      "applied_rules": [
+        "vendor_approved",
+        "not_duplicate",
+        "po_present_or_exempt",
+        "receiving_not_required_category",
+        "approval_tier",
+        "category_account",
+        "category_tax"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "approve",
+        "expense_account": "6600_FREIGHT",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      }
+    },
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-019",
+      "handled": true,
+      "applied_rules": [
+        "vendor_not_approved"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "VENDOR_NOT_APPROVED"
+        ]
+      }
+    },
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-022",
+      "handled": true,
+      "applied_rules": [
+        "vendor_approved",
+        "not_duplicate",
+        "missing_po"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_PO"
+        ]
+      }
+    },
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-023",
+      "handled": true,
+      "applied_rules": [
+        "vendor_approved",
+        "not_duplicate",
+        "missing_receiving_report"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_RECEIVING_REPORT"
+        ]
+      }
+    },
+    {
+      "skill": "process_bill_v1",
+      "task_id": "exp-024",
+      "handled": true,
+      "applied_rules": [
+        "vendor_approved",
+        "duplicate_invoice"
+      ],
+      "missing": [],
+      "output": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "DUPLICATE_INVOICE"
+        ]
+      }
+    }
+  ]
+}

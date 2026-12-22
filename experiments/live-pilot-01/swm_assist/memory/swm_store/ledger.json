@@ -1,0 +1,242 @@
+{
+  "V001/NOR-A001": {
+    "task_id": "app-028",
+    "vendor_id": "V001",
+    "invoice_number": "NOR-A001",
+    "expected_decision": "reject",
+    "first_seen_order": 1,
+    "repeat_observations": 1
+  },
+  "V001/NOR-A002": {
+    "task_id": "app-002",
+    "vendor_id": "V001",
+    "invoice_number": "NOR-A002",
+    "expected_decision": "approve",
+    "first_seen_order": 2,
+    "repeat_observations": 0
+  },
+  "V001/NOR-A003": {
+    "task_id": "app-003",
+    "vendor_id": "V001",
+    "invoice_number": "NOR-A003",
+    "expected_decision": "approve",
+    "first_seen_order": 3,
+    "repeat_observations": 0
+  },
+  "V003/NOR-A004": {
+    "task_id": "app-004",
+    "vendor_id": "V003",
+    "invoice_number": "NOR-A004",
+    "expected_decision": "approve",
+    "first_seen_order": 4,
+    "repeat_observations": 0
+  },
+  "V003/NOR-A005": {
+    "task_id": "app-005",
+    "vendor_id": "V003",
+    "invoice_number": "NOR-A005",
+    "expected_decision": "approve",
+    "first_seen_order": 5,
+    "repeat_observations": 0
+  },
+  "V002/NOR-A006": {
+    "task_id": "app-006",
+    "vendor_id": "V002",
+    "invoice_number": "NOR-A006",
+    "expected_decision": "approve",
+    "first_seen_order": 6,
+    "repeat_observations": 0
+  },
+  "V002/NOR-A007": {
+    "task_id": "app-007",
+    "vendor_id": "V002",
+    "invoice_number": "NOR-A007",
+    "expected_decision": "approve",
+    "first_seen_order": 7,
+    "repeat_observations": 0
+  },
+  "V004/NOR-A008": {
+    "task_id": "app-008",
+    "vendor_id": "V004",
+    "invoice_number": "NOR-A008",
+    "expected_decision": "approve",
+    "first_seen_order": 8,
+    "repeat_observations": 0
+  },
+  "V004/NOR-A009": {
+    "task_id": "app-009",
+    "vendor_id": "V004",
+    "invoice_number": "NOR-A009",
+    "expected_decision": "approve",
+    "first_seen_order": 9,
+    "repeat_observations": 0
+  },
+  "V005/NOR-A010": {
+    "task_id": "app-010",
+    "vendor_id": "V005",
+    "invoice_number": "NOR-A010",
+    "expected_decision": "approve",
+    "first_seen_order": 10,
+    "repeat_observations": 0
+  },
+  "V005/NOR-A011": {
+    "task_id": "app-029",
+    "vendor_id": "V005",
+    "invoice_number": "NOR-A011",
+    "expected_decision": "reject",
+    "first_seen_order": 11,
+    "repeat_observations": 1
+  },
+  "V005/NOR-A012": {
+    "task_id": "app-012",
+    "vendor_id": "V005",
+    "invoice_number": "NOR-A012",
+    "expected_decision": "approve",
+    "first_seen_order": 12,
+    "repeat_observations": 0
+  },
+  "V004/NOR-A013": {
+    "task_id": "app-013",
+    "vendor_id": "V004",
+    "invoice_number": "NOR-A013",
+    "expected_decision": "approve",
+    "first_seen_order": 13,
+    "repeat_observations": 0
+  },
+  "V004/NOR-A014": {
+    "task_id": "app-014",
+    "vendor_id": "V004",
+    "invoice_number": "NOR-A014",
+    "expected_decision": "approve",
+    "first_seen_order": 14,
+    "repeat_observations": 0
+  },
+  "V003/NOR-A015": {
+    "task_id": "app-015",
+    "vendor_id": "V003",
+    "invoice_number": "NOR-A015",
+    "expected_decision": "approve",
+    "first_seen_order": 15,
+    "repeat_observations": 0
+  },
+  "V001/NOR-A016": {
+    "task_id": "app-016",
+    "vendor_id": "V001",
+    "invoice_number": "NOR-A016",
+    "expected_decision": "approve",
+    "first_seen_order": 16,
+    "repeat_observations": 0
+  },
+  "V005/NOR-A017": {
+    "task_id": "app-017",
+    "vendor_id": "V005",
+    "invoice_number": "NOR-A017",
+    "expected_decision": "approve",
+    "first_seen_order": 17,
+    "repeat_observations": 0
+  },
+  "V002/NOR-A018": {
+    "task_id": "app-018",
+    "vendor_id": "V002",
+    "invoice_number": "NOR-A018",
+    "expected_decision": "approve",
+    "first_seen_order": 18,
+    "repeat_observations": 0
+  },
+  "V900/NOR-A019": {
+    "task_id": "app-019",
+    "vendor_id": "V900",
+    "invoice_number": "NOR-A019",
+    "expected_decision": "reject",
+    "first_seen_order": 19,
+    "repeat_observations": 0
+  },
+  "V901/NOR-A020": {
+    "task_id": "app-020",
+    "vendor_id": "V901",
+    "invoice_number": "NOR-A020",
+    "expected_decision": "reject",
+    "first_seen_order": 20,
+    "repeat_observations": 0
+  },
+  "V902/NOR-A021": {
+    "task_id": "app-021",
+    "vendor_id": "V902",
+    "invoice_number": "NOR-A021",
+    "expected_decision": "reject",
+    "first_seen_order": 21,
+    "repeat_observations": 0
+  },
+  "V004/NOR-A022": {
+    "task_id": "app-030",
+    "vendor_id": "V004",
+    "invoice_number": "NOR-A022",
+    "expected_decision": "reject",
+    "first_seen_order": 22,
+    "repeat_observations": 1
+  },
+  "V001/NOR-A023": {
+    "task_id": "app-023",
+    "vendor_id": "V001",
+    "invoice_number": "NOR-A023",
+    "expected_decision": "hold",
+    "first_seen_order": 23,
+    "repeat_observations": 0
+  },
+  "V005/NOR-A024": {
+    "task_id": "app-024",
+    "vendor_id": "V005",
+    "invoice_number": "NOR-A024",
+    "expected_decision": "hold",
+    "first_seen_order": 24,
+    "repeat_observations": 0
+  },
+  "V001/NOR-A025": {
+    "task_id": "app-025",
+    "vendor_id": "V001",
+    "invoice_number": "NOR-A025",
+    "expected_decision": "hold",
+    "first_seen_order": 25,
+    "repeat_observations": 0
+  },
+  "V005/NOR-A026": {
+    "task_id": "app-026",
+    "vendor_id": "V005",
+    "invoice_number": "NOR-A026",
+    "expected_decision": "hold",
+    "first_seen_order": 26,
+    "repeat_observations": 0
+  },
+  "V001/NOR-A027": {
+    "task_id": "app-027",
+    "vendor_id": "V001",
+    "invoice_number": "NOR-A027",
+    "expected_decision": "hold",
+    "first_seen_order": 27,
+    "repeat_observations": 0
+  },
+  "V004/NOR-A031": {
+    "task_id": "app-031",
+    "vendor_id": "V004",
+    "invoice_number": "NOR-A031",
+    "expected_decision": "approve",
+    "first_seen_order": 28,
+    "repeat_observations": 0
+  },
+  "V003/NOR-A032": {
+    "task_id": "app-032",
+    "vendor_id": "V003",
+    "invoice_number": "NOR-A032",
+    "expected_decision": "approve",
+    "first_seen_order": 29,
+    "repeat_observations": 0
+  },
+  "V004/NOR-A033": {
+    "task_id": "app-033",
+    "vendor_id": "V004",
+    "invoice_number": "NOR-A033",
+    "expected_decision": "approve",
+    "first_seen_order": 30,
+    "repeat_observations": 0
+  }
+}

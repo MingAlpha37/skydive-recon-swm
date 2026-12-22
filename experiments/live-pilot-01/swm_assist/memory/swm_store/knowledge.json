@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "vendors": {
+    "V001": true,
+    "V003": true,
+    "V002": true,
+    "V004": true,
+    "V005": true,
+    "V900": false,
+    "V901": false,
+    "V902": false
+  },
+  "categories": {
+    "office_supplies": {
+      "account": "6100_OFFICE",
+      "tax_code": "TAXABLE"
+    },
+    "cloud_subscription": {
+      "account": "6200_SOFTWARE",
+      "tax_code": "EXEMPT"
+    },
+    "utility_electric": {
+      "account": "6300_UTILITIES",
+      "tax_code": "EXEMPT"
+    },
+    "repair_labor": {
+      "account": "6400_REPAIRS",
+      "tax_code": "EXEMPT"
+    },
+    "safety_equipment": {
+      "account": "6500_EQUIPMENT",
+      "tax_code": "TAXABLE"
+    },
+    "freight_in": {
+      "account": "6600_FREIGHT",
+      "tax_code": "EXEMPT"
+    }
+  },
+  "approval": {
+    "below_usd": 750.0,
+    "approver_below": "manager",
+    "approver_at_or_above": "owner"
+  },
+  "po": {
+    "threshold_usd": 1000.0,
+    "exempt_categories": [
+      "utility_electric"
+    ],
+    "decision_if_missing": "hold",
+    "reason": "MISSING_PO"
+  },
+  "receiving": {
+    "threshold_usd": 500.0,
+    "required_categories": [
+      "office_supplies",
+      "safety_equipment"
+    ],
+    "not_required_categories": [
+      "cloud_subscription",
+      "repair_labor",
+      "freight_in"
+    ],
+    "decision_if_missing": "hold",
+    "reason": "MISSING_RECEIVING_REPORT"
+  },
+  "duplicate": {
+    "kind": "duplicate_policy",
+    "match_fields": [
+      "vendor_id",
+      "invoice_number"
+    ],
+    "decision": "reject",
+    "reason": "DUPLICATE_INVOICE",
+    "priority_after": "vendor_approval"
+  },
+  "priority": [
+    "DUPLICATE_INVOICE",
+    "MISSING_PO",
+    "MISSING_RECEIVING_REPORT"
+  ]
+}

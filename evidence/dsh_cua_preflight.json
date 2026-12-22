@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-12-22T21:10:00+08:00",
+  "method": "Called cua.getCapabilities() read-only inside DSH cua_run_code; no app/window was opened and no input was sent.",
+  "dsh_version": "0.3.0-rc.4",
+  "tool_entrypoint": "cua_run_code",
+  "capabilities": {
+    "platform": "windows",
+    "permissions": {"accessibility": false, "screenRecording": false},
+    "appLevelAccessibility": false,
+    "systemInput": true,
+    "keyboard": ["window"],
+    "sessionLocked": true,
+    "browser": false,
+    "methods": ["getCapabilities", "listApps", "findApps", "getApp", "launchApp", "activate", "show", "listWindows", "getState", "listActions", "getActionSchema", "performAction", "invoke", "mouseMove", "toggleMouse", "click", "setValue", "selectText", "typeText", "paste", "pressKey", "sendKeyEvent", "scroll", "drag", "screenshot"]
+  },
+  "interpretation": "DSH CUA provider is present and reachable, but the desktop session was locked and accessibility/screen-recording permissions reported false at inspection time. Per the computer-use skill, no UI actions were attempted. The bridge preflight returns CUA_PREFLIGHT_BLOCKED / SESSION_LOCKED until the user unlocks the desktop and grants required permissions.",
+  "live_ui_actions_verified": false,
+  "fake_provider_preflight_test": "passed (tests/test_cua_bridge.mjs)"
+}

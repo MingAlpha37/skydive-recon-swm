@@ -1,0 +1,3754 @@
+{
+  "meta": {
+    "name": "Northstar HVAC Supply synthetic AP job",
+    "seed": 20261222,
+    "not_official": true
+  },
+  "apprentice": [
+    {
+      "bill": {
+        "task_id": "app-001",
+        "bill_id": "BILL-0001",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A001",
+        "invoice_date": "2026-12-03",
+        "amount": 220.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Front-desk stationery restock",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "office_supplies is coded to 6100_OFFICE and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (220.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "office_supplies",
+          "account": "6100_OFFICE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "office_supplies",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-002",
+        "bill_id": "BILL-0002",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A002",
+        "invoice_date": "2026-12-03",
+        "amount": 640.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Invoice paper and filing labels",
+        "po_number": null,
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "office_supplies is coded to 6100_OFFICE and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (640.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "office_supplies",
+          "account": "6100_OFFICE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "office_supplies",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-003",
+        "bill_id": "BILL-0003",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A003",
+        "invoice_date": "2026-12-03",
+        "amount": 1250.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Printer paper, toner and desk supplies",
+        "po_number": "PO-1001",
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "office_supplies is coded to 6100_OFFICE and is TAXABLE. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1250.00) needs owner approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "office_supplies",
+          "account": "6100_OFFICE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "office_supplies",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-004",
+        "bill_id": "BILL-0004",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-A004",
+        "invoice_date": "2026-12-03",
+        "amount": 420.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Cloud document storage renewal",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "cloud_subscription is coded to 6200_SOFTWARE and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (420.00) needs manager approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "cloud_subscription",
+          "account": "6200_SOFTWARE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "cloud_subscription",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-005",
+        "bill_id": "BILL-0005",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-A005",
+        "invoice_date": "2026-12-03",
+        "amount": 1800.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Dispatch software seat licenses",
+        "po_number": "PO-1002",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "cloud_subscription is coded to 6200_SOFTWARE and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1800.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "cloud_subscription",
+          "account": "6200_SOFTWARE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "cloud_subscription",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-006",
+        "bill_id": "BILL-0006",
+        "vendor_id": "V002",
+        "vendor_name": "Prairie Power & Light",
+        "invoice_number": "NOR-A006",
+        "invoice_date": "2026-12-03",
+        "amount": 310.0,
+        "currency": "USD",
+        "category": "utility_electric",
+        "description": "Monthly electricity service",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6300_UTILITIES",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "utility_electric is coded to 6300_UTILITIES and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (310.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V002",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "category_account",
+          "category": "utility_electric",
+          "account": "6300_UTILITIES",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "utility_electric",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-007",
+        "bill_id": "BILL-0007",
+        "vendor_id": "V002",
+        "vendor_name": "Prairie Power & Light",
+        "invoice_number": "NOR-A007",
+        "invoice_date": "2026-12-03",
+        "amount": 2400.0,
+        "currency": "USD",
+        "category": "utility_electric",
+        "description": "Warehouse power consumption",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6300_UTILITIES",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "utility_electric is coded to 6300_UTILITIES and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (2400.00) needs owner approval. Utility bills are exempt from the PO requirement.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V002",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "category_account",
+          "category": "utility_electric",
+          "account": "6300_UTILITIES",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "utility_electric",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-008",
+        "bill_id": "BILL-0008",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A008",
+        "invoice_date": "2026-12-03",
+        "amount": 520.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "After-hours maintenance labor",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6400_REPAIRS",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "repair_labor is coded to 6400_REPAIRS and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (520.00) needs manager approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "repair_labor",
+          "account": "6400_REPAIRS",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "repair_labor",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-009",
+        "bill_id": "BILL-0009",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A009",
+        "invoice_date": "2026-12-03",
+        "amount": 1600.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "On-site HVAC repair labor",
+        "po_number": "PO-1003",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6400_REPAIRS",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "repair_labor is coded to 6400_REPAIRS and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1600.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "repair_labor",
+          "account": "6400_REPAIRS",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "repair_labor",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-010",
+        "bill_id": "BILL-0010",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-A010",
+        "invoice_date": "2026-12-03",
+        "amount": 480.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "Nitrile gloves and respirator cartridges",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6500_EQUIPMENT",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "safety_equipment is coded to 6500_EQUIPMENT and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (480.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "safety_equipment",
+          "account": "6500_EQUIPMENT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "safety_equipment",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-011",
+        "bill_id": "BILL-0011",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-A011",
+        "invoice_date": "2026-12-03",
+        "amount": 900.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "High-visibility vests for field crew",
+        "po_number": "PO-1004",
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6500_EQUIPMENT",
+        "tax_code": "TAXABLE",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "safety_equipment is coded to 6500_EQUIPMENT and is TAXABLE. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (900.00) needs owner approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "safety_equipment",
+          "account": "6500_EQUIPMENT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "safety_equipment",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-012",
+        "bill_id": "BILL-0012",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-A012",
+        "invoice_date": "2026-12-03",
+        "amount": 1600.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "Replacement hard hats and safety glasses",
+        "po_number": "PO-1005",
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6500_EQUIPMENT",
+        "tax_code": "TAXABLE",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "safety_equipment is coded to 6500_EQUIPMENT and is TAXABLE. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1600.00) needs owner approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "safety_equipment",
+          "account": "6500_EQUIPMENT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "safety_equipment",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-013",
+        "bill_id": "BILL-0013",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A013",
+        "invoice_date": "2026-12-03",
+        "amount": 300.0,
+        "currency": "USD",
+        "category": "freight_in",
+        "description": "Pallet shipping charge",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6600_FREIGHT",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "freight_in is coded to 6600_FREIGHT and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (300.00) needs manager approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "freight_in",
+          "account": "6600_FREIGHT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "freight_in",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-014",
+        "bill_id": "BILL-0014",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A014",
+        "invoice_date": "2026-12-03",
+        "amount": 1100.0,
+        "currency": "USD",
+        "category": "freight_in",
+        "description": "Freight surcharge on parts delivery",
+        "po_number": "PO-1006",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6600_FREIGHT",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "freight_in is coded to 6600_FREIGHT and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1100.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "freight_in",
+          "account": "6600_FREIGHT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "freight_in",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-015",
+        "bill_id": "BILL-0015",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-A015",
+        "invoice_date": "2026-12-03",
+        "amount": 750.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Monthly scheduling SaaS subscription",
+        "po_number": "PO-1007",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "cloud_subscription is coded to 6200_SOFTWARE and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (750.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "cloud_subscription",
+          "account": "6200_SOFTWARE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "cloud_subscription",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-016",
+        "bill_id": "BILL-0016",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A016",
+        "invoice_date": "2026-12-03",
+        "amount": 499.99,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Front-desk stationery restock",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "office_supplies is coded to 6100_OFFICE and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (499.99) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "office_supplies",
+          "account": "6100_OFFICE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "office_supplies",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-017",
+        "bill_id": "BILL-0017",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-A017",
+        "invoice_date": "2026-12-03",
+        "amount": 500.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "High-visibility vests for field crew",
+        "po_number": "PO-1008",
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6500_EQUIPMENT",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "safety_equipment is coded to 6500_EQUIPMENT and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (500.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "safety_equipment",
+          "account": "6500_EQUIPMENT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "safety_equipment",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-018",
+        "bill_id": "BILL-0018",
+        "vendor_id": "V002",
+        "vendor_name": "Prairie Power & Light",
+        "invoice_number": "NOR-A018",
+        "invoice_date": "2026-12-03",
+        "amount": 1000.0,
+        "currency": "USD",
+        "category": "utility_electric",
+        "description": "Monthly electricity service",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6300_UTILITIES",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "utility_electric is coded to 6300_UTILITIES and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1000.00) needs owner approval. Utility bills are exempt from the PO requirement.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V002",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "category_account",
+          "category": "utility_electric",
+          "account": "6300_UTILITIES",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "utility_electric",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-019",
+        "bill_id": "BILL-0019",
+        "vendor_id": "V900",
+        "vendor_name": "QuickPay Supplies",
+        "invoice_number": "NOR-A019",
+        "invoice_date": "2026-12-03",
+        "amount": 180.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Front-desk stationery restock",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "VENDOR_NOT_APPROVED"
+        ]
+      },
+      "lesson": "Vendor V900 (QuickPay Supplies) is not on Northstar's approved-vendor list. Reject bills from unapproved vendors; this rejection takes priority over document problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V900",
+          "approved": false
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "vendor_rejection_priority",
+          "before": [
+            "DUPLICATE_INVOICE",
+            "MISSING_PO",
+            "MISSING_RECEIVING_REPORT"
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-020",
+        "bill_id": "BILL-0020",
+        "vendor_id": "V901",
+        "vendor_name": "Sunrise Office Liquidators",
+        "invoice_number": "NOR-A020",
+        "invoice_date": "2026-12-03",
+        "amount": 1500.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "High-visibility vests for field crew",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "VENDOR_NOT_APPROVED"
+        ]
+      },
+      "lesson": "Vendor V901 (Sunrise Office Liquidators) is not on Northstar's approved-vendor list. Reject bills from unapproved vendors; this rejection takes priority over document problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V901",
+          "approved": false
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "vendor_rejection_priority",
+          "before": [
+            "DUPLICATE_INVOICE",
+            "MISSING_PO",
+            "MISSING_RECEIVING_REPORT"
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-021",
+        "bill_id": "BILL-0021",
+        "vendor_id": "V902",
+        "vendor_name": "Unregistered Tool Depot",
+        "invoice_number": "NOR-A021",
+        "invoice_date": "2026-12-03",
+        "amount": 980.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "On-site HVAC repair labor",
+        "po_number": "PO-2001",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "VENDOR_NOT_APPROVED"
+        ]
+      },
+      "lesson": "Vendor V902 (Unregistered Tool Depot) is not on Northstar's approved-vendor list. Reject bills from unapproved vendors; this rejection takes priority over document problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V902",
+          "approved": false
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "vendor_rejection_priority",
+          "before": [
+            "DUPLICATE_INVOICE",
+            "MISSING_PO",
+            "MISSING_RECEIVING_REPORT"
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-022",
+        "bill_id": "BILL-0022",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A022",
+        "invoice_date": "2026-12-03",
+        "amount": 1000.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "Emergency compressor diagnostics",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_PO"
+        ]
+      },
+      "lesson": "This non-utility bill is $1000.00 and has no PO number. Northstar requires a PO for non-utility purchases of $1,000 or more; put the bill on hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-023",
+        "bill_id": "BILL-0023",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A023",
+        "invoice_date": "2026-12-03",
+        "amount": 1450.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Invoice paper and filing labels",
+        "po_number": null,
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_PO"
+        ]
+      },
+      "lesson": "This non-utility bill is $1450.00 and has no PO number. Northstar requires a PO for non-utility purchases of $1,000 or more; put the bill on hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-024",
+        "bill_id": "BILL-0024",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-A024",
+        "invoice_date": "2026-12-03",
+        "amount": 2300.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "Replacement hard hats and safety glasses",
+        "po_number": null,
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_PO"
+        ]
+      },
+      "lesson": "This non-utility bill is $2300.00 and has no PO number. Northstar requires a PO for non-utility purchases of $1,000 or more; put the bill on hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-025",
+        "bill_id": "BILL-0025",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A025",
+        "invoice_date": "2026-12-03",
+        "amount": 500.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Front-desk stationery restock",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_RECEIVING_REPORT"
+        ]
+      },
+      "lesson": "This office_supplies bill is $500.00 with no receiving report attached. Office supplies and safety equipment at $500 or more need a receiving report; hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-026",
+        "bill_id": "BILL-0026",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-A026",
+        "invoice_date": "2026-12-03",
+        "amount": 760.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "High-visibility vests for field crew",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_RECEIVING_REPORT"
+        ]
+      },
+      "lesson": "This safety_equipment bill is $760.00 with no receiving report attached. Office supplies and safety equipment at $500 or more need a receiving report; hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-027",
+        "bill_id": "BILL-0027",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A027",
+        "invoice_date": "2026-12-03",
+        "amount": 1180.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Printer paper, toner and desk supplies",
+        "po_number": "PO-2002",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_RECEIVING_REPORT"
+        ]
+      },
+      "lesson": "This office_supplies bill is $1180.00 with no receiving report attached. Office supplies and safety equipment at $500 or more need a receiving report; hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-028",
+        "bill_id": "BILL-0028",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-A001",
+        "invoice_date": "2026-12-03",
+        "amount": 220.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Printer paper, toner and desk supplies",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "DUPLICATE_INVOICE"
+        ]
+      },
+      "lesson": "Invoice V001/NOR-A001 was already seen earlier in this job. Reject duplicate (vendor_id, invoice_number) pairs, even if other fields also have problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "duplicate_policy",
+          "match_fields": [
+            "vendor_id",
+            "invoice_number"
+          ],
+          "decision": "reject",
+          "reason": "DUPLICATE_INVOICE",
+          "priority_after": "vendor_approval"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-029",
+        "bill_id": "BILL-0029",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-A011",
+        "invoice_date": "2026-12-03",
+        "amount": 900.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "Replacement hard hats and safety glasses",
+        "po_number": "PO-1004",
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "DUPLICATE_INVOICE"
+        ]
+      },
+      "lesson": "Invoice V005/NOR-A011 was already seen earlier in this job. Reject duplicate (vendor_id, invoice_number) pairs, even if other fields also have problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "duplicate_policy",
+          "match_fields": [
+            "vendor_id",
+            "invoice_number"
+          ],
+          "decision": "reject",
+          "reason": "DUPLICATE_INVOICE",
+          "priority_after": "vendor_approval"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-030",
+        "bill_id": "BILL-0030",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A022",
+        "invoice_date": "2026-12-03",
+        "amount": 1000.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "On-site HVAC repair labor",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "DUPLICATE_INVOICE"
+        ]
+      },
+      "lesson": "Invoice V004/NOR-A022 was already seen earlier in this job. Reject duplicate (vendor_id, invoice_number) pairs, even if other fields also have problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "duplicate_policy",
+          "match_fields": [
+            "vendor_id",
+            "invoice_number"
+          ],
+          "decision": "reject",
+          "reason": "DUPLICATE_INVOICE",
+          "priority_after": "vendor_approval"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-031",
+        "bill_id": "BILL-0031",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A031",
+        "invoice_date": "2026-12-03",
+        "amount": 1250.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "On-site HVAC repair labor",
+        "po_number": "PO-2003",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6400_REPAIRS",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "repair_labor is coded to 6400_REPAIRS and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1250.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "repair_labor",
+          "account": "6400_REPAIRS",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "repair_labor",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-032",
+        "bill_id": "BILL-0032",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-A032",
+        "invoice_date": "2026-12-03",
+        "amount": 2800.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Cloud document storage renewal",
+        "po_number": "PO-2004",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "cloud_subscription is coded to 6200_SOFTWARE and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (2800.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "cloud_subscription",
+          "account": "6200_SOFTWARE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "cloud_subscription",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "app-033",
+        "bill_id": "BILL-0033",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A033",
+        "invoice_date": "2026-12-03",
+        "amount": 760.0,
+        "currency": "USD",
+        "category": "freight_in",
+        "description": "Freight surcharge on parts delivery",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6600_FREIGHT",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "freight_in is coded to 6600_FREIGHT and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (760.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "freight_in",
+          "account": "6600_FREIGHT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "freight_in",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    }
+  ],
+  "expert": [
+    {
+      "bill": {
+        "task_id": "exp-001",
+        "bill_id": "BILL-0001",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-E001",
+        "invoice_date": "2027-01-12",
+        "amount": 310.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Front-desk stationery restock",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "office_supplies is coded to 6100_OFFICE and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (310.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "office_supplies",
+          "account": "6100_OFFICE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "office_supplies",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-002",
+        "bill_id": "BILL-0002",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-E002",
+        "invoice_date": "2027-01-12",
+        "amount": 780.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Invoice paper and filing labels",
+        "po_number": null,
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "office_supplies is coded to 6100_OFFICE and is TAXABLE. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (780.00) needs owner approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "office_supplies",
+          "account": "6100_OFFICE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "office_supplies",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-003",
+        "bill_id": "BILL-0003",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-E003",
+        "invoice_date": "2027-01-12",
+        "amount": 1750.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Printer paper, toner and desk supplies",
+        "po_number": "PO-3001",
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6100_OFFICE",
+        "tax_code": "TAXABLE",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "office_supplies is coded to 6100_OFFICE and is TAXABLE. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1750.00) needs owner approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "office_supplies",
+          "account": "6100_OFFICE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "office_supplies",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-004",
+        "bill_id": "BILL-0004",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-E004",
+        "invoice_date": "2027-01-12",
+        "amount": 199.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Cloud document storage renewal",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "cloud_subscription is coded to 6200_SOFTWARE and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (199.00) needs manager approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "cloud_subscription",
+          "account": "6200_SOFTWARE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "cloud_subscription",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-005",
+        "bill_id": "BILL-0005",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-E005",
+        "invoice_date": "2027-01-12",
+        "amount": 750.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Dispatch software seat licenses",
+        "po_number": "PO-3002",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "cloud_subscription is coded to 6200_SOFTWARE and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (750.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "cloud_subscription",
+          "account": "6200_SOFTWARE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "cloud_subscription",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-006",
+        "bill_id": "BILL-0006",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-E006",
+        "invoice_date": "2027-01-12",
+        "amount": 3300.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Monthly scheduling SaaS subscription",
+        "po_number": "PO-3003",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6200_SOFTWARE",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "cloud_subscription is coded to 6200_SOFTWARE and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (3300.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "cloud_subscription",
+          "account": "6200_SOFTWARE",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "cloud_subscription",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-007",
+        "bill_id": "BILL-0007",
+        "vendor_id": "V002",
+        "vendor_name": "Prairie Power & Light",
+        "invoice_number": "NOR-E007",
+        "invoice_date": "2027-01-12",
+        "amount": 610.0,
+        "currency": "USD",
+        "category": "utility_electric",
+        "description": "Warehouse power consumption",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6300_UTILITIES",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "utility_electric is coded to 6300_UTILITIES and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (610.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V002",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "category_account",
+          "category": "utility_electric",
+          "account": "6300_UTILITIES",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "utility_electric",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-008",
+        "bill_id": "BILL-0008",
+        "vendor_id": "V002",
+        "vendor_name": "Prairie Power & Light",
+        "invoice_number": "NOR-E008",
+        "invoice_date": "2027-01-12",
+        "amount": 1150.0,
+        "currency": "USD",
+        "category": "utility_electric",
+        "description": "Commercial electricity invoice",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6300_UTILITIES",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "utility_electric is coded to 6300_UTILITIES and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1150.00) needs owner approval. Utility bills are exempt from the PO requirement.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V002",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "category_account",
+          "category": "utility_electric",
+          "account": "6300_UTILITIES",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "utility_electric",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-009",
+        "bill_id": "BILL-0009",
+        "vendor_id": "V002",
+        "vendor_name": "Prairie Power & Light",
+        "invoice_number": "NOR-E009",
+        "invoice_date": "2027-01-12",
+        "amount": 5200.0,
+        "currency": "USD",
+        "category": "utility_electric",
+        "description": "Monthly electricity service",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6300_UTILITIES",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "utility_electric is coded to 6300_UTILITIES and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (5200.00) needs owner approval. Utility bills are exempt from the PO requirement.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V002",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "category_account",
+          "category": "utility_electric",
+          "account": "6300_UTILITIES",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "utility_electric",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-010",
+        "bill_id": "BILL-0010",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-E010",
+        "invoice_date": "2027-01-12",
+        "amount": 275.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "Emergency compressor diagnostics",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6400_REPAIRS",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "repair_labor is coded to 6400_REPAIRS and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (275.00) needs manager approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "repair_labor",
+          "account": "6400_REPAIRS",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "repair_labor",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-011",
+        "bill_id": "BILL-0011",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-E011",
+        "invoice_date": "2027-01-12",
+        "amount": 899.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "After-hours maintenance labor",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6400_REPAIRS",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "repair_labor is coded to 6400_REPAIRS and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (899.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "repair_labor",
+          "account": "6400_REPAIRS",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "repair_labor",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-012",
+        "bill_id": "BILL-0012",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-E012",
+        "invoice_date": "2027-01-12",
+        "amount": 2050.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "On-site HVAC repair labor",
+        "po_number": "PO-3004",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6400_REPAIRS",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "repair_labor is coded to 6400_REPAIRS and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (2050.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "repair_labor",
+          "account": "6400_REPAIRS",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "repair_labor",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-013",
+        "bill_id": "BILL-0013",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-E013",
+        "invoice_date": "2027-01-12",
+        "amount": 249.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "Nitrile gloves and respirator cartridges",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6500_EQUIPMENT",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "safety_equipment is coded to 6500_EQUIPMENT and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (249.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "safety_equipment",
+          "account": "6500_EQUIPMENT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "safety_equipment",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-014",
+        "bill_id": "BILL-0014",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-E014",
+        "invoice_date": "2027-01-12",
+        "amount": 560.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "High-visibility vests for field crew",
+        "po_number": null,
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6500_EQUIPMENT",
+        "tax_code": "TAXABLE",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "safety_equipment is coded to 6500_EQUIPMENT and is TAXABLE. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (560.00) needs manager approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "safety_equipment",
+          "account": "6500_EQUIPMENT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "safety_equipment",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-015",
+        "bill_id": "BILL-0015",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-E015",
+        "invoice_date": "2027-01-12",
+        "amount": 1850.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "Replacement hard hats and safety glasses",
+        "po_number": "PO-3005",
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6500_EQUIPMENT",
+        "tax_code": "TAXABLE",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "safety_equipment is coded to 6500_EQUIPMENT and is TAXABLE. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (1850.00) needs owner approval.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "safety_equipment",
+          "account": "6500_EQUIPMENT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "safety_equipment",
+          "tax_code": "TAXABLE"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-016",
+        "bill_id": "BILL-0016",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-E016",
+        "invoice_date": "2027-01-12",
+        "amount": 410.0,
+        "currency": "USD",
+        "category": "freight_in",
+        "description": "Pallet shipping charge",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6600_FREIGHT",
+        "tax_code": "EXEMPT",
+        "approver": "manager",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "freight_in is coded to 6600_FREIGHT and is EXEMPT from tax. Approved bills under $750.00 need manager approval; $750.00 or more need owner approval. This bill (410.00) needs manager approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "freight_in",
+          "account": "6600_FREIGHT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "freight_in",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-017",
+        "bill_id": "BILL-0017",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-E017",
+        "invoice_date": "2027-01-12",
+        "amount": 999.0,
+        "currency": "USD",
+        "category": "freight_in",
+        "description": "Freight surcharge on parts delivery",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6600_FREIGHT",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "freight_in is coded to 6600_FREIGHT and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (999.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "freight_in",
+          "account": "6600_FREIGHT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "freight_in",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-018",
+        "bill_id": "BILL-0018",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-E018",
+        "invoice_date": "2027-01-12",
+        "amount": 2500.0,
+        "currency": "USD",
+        "category": "freight_in",
+        "description": "Inbound freight for customer order",
+        "po_number": "PO-3006",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "approve",
+        "expense_account": "6600_FREIGHT",
+        "tax_code": "EXEMPT",
+        "approver": "owner",
+        "reason_codes": [
+          "APPROVED"
+        ]
+      },
+      "lesson": "freight_in is coded to 6600_FREIGHT and is EXEMPT from tax. Approved bills under $750.00 need owner approval; $750.00 or more need owner approval. This bill (2500.00) needs owner approval. Service/freight categories do not require a receiving report.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        },
+        {
+          "kind": "category_account",
+          "category": "freight_in",
+          "account": "6600_FREIGHT",
+          "reason_codes": [
+            "APPROVED"
+          ]
+        },
+        {
+          "kind": "category_tax",
+          "category": "freight_in",
+          "tax_code": "EXEMPT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-019",
+        "bill_id": "BILL-0019",
+        "vendor_id": "V901",
+        "vendor_name": "Sunrise Office Liquidators",
+        "invoice_number": "NOR-E019",
+        "invoice_date": "2027-01-12",
+        "amount": 1250.0,
+        "currency": "USD",
+        "category": "office_supplies",
+        "description": "Front-desk stationery restock",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "VENDOR_NOT_APPROVED"
+        ]
+      },
+      "lesson": "Vendor V901 (Sunrise Office Liquidators) is not on Northstar's approved-vendor list. Reject bills from unapproved vendors; this rejection takes priority over document problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V901",
+          "approved": false
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "vendor_rejection_priority",
+          "before": [
+            "DUPLICATE_INVOICE",
+            "MISSING_PO",
+            "MISSING_RECEIVING_REPORT"
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-020",
+        "bill_id": "BILL-0020",
+        "vendor_id": "V902",
+        "vendor_name": "Unregistered Tool Depot",
+        "invoice_number": "NOR-E020",
+        "invoice_date": "2027-01-12",
+        "amount": 640.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "High-visibility vests for field crew",
+        "po_number": "PO-3007",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "VENDOR_NOT_APPROVED"
+        ]
+      },
+      "lesson": "Vendor V902 (Unregistered Tool Depot) is not on Northstar's approved-vendor list. Reject bills from unapproved vendors; this rejection takes priority over document problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V902",
+          "approved": false
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "vendor_rejection_priority",
+          "before": [
+            "DUPLICATE_INVOICE",
+            "MISSING_PO",
+            "MISSING_RECEIVING_REPORT"
+          ]
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-021",
+        "bill_id": "BILL-0021",
+        "vendor_id": "V001",
+        "vendor_name": "Summit Office Supply",
+        "invoice_number": "NOR-E021",
+        "invoice_date": "2027-01-12",
+        "amount": 2600.0,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "Replacement hard hats and safety glasses",
+        "po_number": null,
+        "receiving_report_attached": true,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_PO"
+        ]
+      },
+      "lesson": "This non-utility bill is $2600.00 and has no PO number. Northstar requires a PO for non-utility purchases of $1,000 or more; put the bill on hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V001",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-022",
+        "bill_id": "BILL-0022",
+        "vendor_id": "V003",
+        "vendor_name": "Harbor Cloud Services",
+        "invoice_number": "NOR-E022",
+        "invoice_date": "2027-01-12",
+        "amount": 1000.0,
+        "currency": "USD",
+        "category": "cloud_subscription",
+        "description": "Cloud document storage renewal",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_PO"
+        ]
+      },
+      "lesson": "This non-utility bill is $1000.00 and has no PO number. Northstar requires a PO for non-utility purchases of $1,000 or more; put the bill on hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V003",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "po_requirement",
+          "threshold_usd": 1000.0,
+          "exempt_categories": [
+            "utility_electric"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_PO"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-023",
+        "bill_id": "BILL-0023",
+        "vendor_id": "V005",
+        "vendor_name": "Lakeshore Safety Equipment",
+        "invoice_number": "NOR-E023",
+        "invoice_date": "2027-01-12",
+        "amount": 500.01,
+        "currency": "USD",
+        "category": "safety_equipment",
+        "description": "High-visibility vests for field crew",
+        "po_number": "PO-3008",
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "hold",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "MISSING_RECEIVING_REPORT"
+        ]
+      },
+      "lesson": "This safety_equipment bill is $500.01 with no receiving report attached. Office supplies and safety equipment at $500 or more need a receiving report; hold if it is missing.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V005",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "receiving_requirement",
+          "threshold_usd": 500.0,
+          "required_categories": [
+            "office_supplies",
+            "safety_equipment"
+          ],
+          "not_required_categories": [
+            "cloud_subscription",
+            "repair_labor",
+            "freight_in"
+          ],
+          "decision_if_missing": "hold",
+          "reason": "MISSING_RECEIVING_REPORT"
+        }
+      ]
+    },
+    {
+      "bill": {
+        "task_id": "exp-024",
+        "bill_id": "BILL-0024",
+        "vendor_id": "V004",
+        "vendor_name": "Keystone Facilities Maintenance",
+        "invoice_number": "NOR-A009",
+        "invoice_date": "2027-01-12",
+        "amount": 1600.0,
+        "currency": "USD",
+        "category": "repair_labor",
+        "description": "On-site HVAC repair labor",
+        "po_number": null,
+        "receiving_report_attached": false,
+        "submitted_by": "accounts_payable_queue"
+      },
+      "expected": {
+        "decision": "reject",
+        "expense_account": null,
+        "tax_code": null,
+        "approver": "none",
+        "reason_codes": [
+          "DUPLICATE_INVOICE"
+        ]
+      },
+      "lesson": "Invoice V004/NOR-A009 was already seen earlier in this job. Reject duplicate (vendor_id, invoice_number) pairs, even if other fields also have problems.",
+      "rule_updates": [
+        {
+          "kind": "vendor_status",
+          "vendor_id": "V004",
+          "approved": true
+        },
+        {
+          "kind": "approval_tier",
+          "currency": "USD",
+          "below": 750.0,
+          "manager_below_threshold": true,
+          "at_or_above": 750.0,
+          "approver_at_or_above": "owner"
+        },
+        {
+          "kind": "duplicate_policy",
+          "match_fields": [
+            "vendor_id",
+            "invoice_number"
+          ],
+          "decision": "reject",
+          "reason": "DUPLICATE_INVOICE",
+          "priority_after": "vendor_approval"
+        }
+      ]
+    }
+  ]
+}

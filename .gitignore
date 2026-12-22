@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+.env
+*.log
+# Do not commit model weights or private runtime artifacts
+models/
+.cache/
+*.safetensors
+*.gguf
+# Local scratch only
+.scratch/
+runs/
