@@ -1,0 +1,47 @@
+﻿{
+    "recorded_at":  "2026-12-22T21:48:13+0800",
+    "base_url":  "http://127.0.0.1:18080",
+    "health":  {
+                   "status":  "ok",
+                   "model":  "thinkingmachines/Inkling-2-Mini",
+                   "model_root":  "\u003cserver-model-directory-redacted\u003e",
+                   "load_seconds":  14.48,
+                   "dtype":  "torch.bfloat16",
+                   "note":  "Bare base model gateway; no SWM, no agent tools. Functional BF16-dequantized reference path, not native quantized performance.",
+                   "gpus":  {
+                                "0":  {
+                                          "used_GiB":  118.3,
+                                          "free_GiB":  21.5
+                                      },
+                                "1":  {
+                                          "used_GiB":  121.5,
+                                          "free_GiB":  18.31
+                                      },
+                                "2":  {
+                                          "used_GiB":  118.09,
+                                          "free_GiB":  21.71
+                                      },
+                                "3":  {
+                                          "used_GiB":  117.1,
+                                          "free_GiB":  22.7
+                                      }
+                            }
+               },
+    "request":  {
+                    "prompt":  "What is 17 times 23? Answer with the number only.",
+                    "max_new_tokens":  64,
+                    "reasoning_effort":  "none"
+                },
+    "response":  {
+                     "text":  "\u003c|message_model|\u003e\u003c|content_thinking|\u003eThe user wants 17 times 23, answer with number only. Compute: 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Need final only number. Ensure no extra text.\u003c|end_message|\u003e\u003c|message_model|\u003e\u003c|content_text|\u003e391\u003c|end_message|\u003e\u003c|content_model_end_sampling|\u003e",
+                     "model":  "thinkingmachines/Inkling-2-Mini",
+                     "reasoning_effort":  "none",
+                     "input_tokens":  27,
+                     "new_tokens":  58,
+                     "generate_seconds":  10.983,
+                     "tok_per_s":  5.281
+                 },
+    "client_wall_seconds":  11.048,
+    "note":  "Functional BF16-dequantized Transformers gateway; not official native-quantized performance.",
+    "evidence_note":  "Captured through SSH local port forward from the workstation. Full server path redacted for the public repo."
+}

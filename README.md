@@ -102,9 +102,20 @@ The gateway is only a base-model endpoint; it has **no agent tools, no SWM, no m
 
 See [docs/RESULTS.md](docs/RESULTS.md) for exact protocol, raw artifacts and interpretation. The short version:
 
-- Unit tests, mock pipeline, gateway health and real HTTP generation were verified.
-- A small **oracle-seeded** live Inkling pilot was run on a subset of expert tasks. Oracle-seeded means reviewer labels compiled memory directly; we did **not** measure model-driven apprenticeship or end-to-end automation. Results are pilot engineering evidence only.
-- `swm_program` is deterministic on this toy policy once the rules are learned; a 100% score would show the executable skill works, **not** that a model discovered the rules or that NeoCognition's numbers were reproduced.
+- **Offline:** 10 Python unit tests + Node CUA-bridge preflight test pass; mock backend runs end-to-end and is explicitly non-evidence of learning.
+- **Live gateway:** persistent localhost HTTP gateway loaded in ~14.5s; `/health`, `/generate`, OpenAI-compatible minimal endpoint implemented; SSH-tunnel smoke test answered 17×23→391, 58 tokens/12.47s (~4.65 tok/s, BF16-dequantized Transformers reference path, not native-quantized speed).
+- **Pilot 01 (max_new_tokens=180, 8 hand-picked expert bills):** a negative deployment finding — all three neural methods exhausted the cap inside the thinking channel, valid JSON=0/8. Our fallback `hold` produced accidental passes on two expected-hold bills. Do not read those as model success.
+- **Pilot 02 (max_new_tokens=640, 5 diagnostic expert bills, oracle-seeded memory):**
+
+| Method | Strict pass | Valid JSON | Model calls | Mean latency |
+|---|---:|---:|---:|---:|
+| raw | 1/5 | 4/5 | 5/5 | 80.9 s |
+| notes | 2/5 (only one genuine valid correct answer; one accidental fallback hold) | 1/5 | 5/5 | 105.4 s |
+| swm_assist | **5/5** | 5/5 | 5/5 | 58.7 s |
+| swm_program | **5/5** | 5/5 | **0/5** | 0.0005 s |
+
+  The structured-context method used ~3.1k prompt chars vs ~9.7k for notes and produced correct decisions on cases raw missed (unapproved-vendor rejection, freight receiving-report exemption, duplicate-over-missing-PO priority). **n=5, hand-picked, one greedy run, oracle-seeded, typed feedback compiled by our reviewer** — a promising toy mechanism signal, not an official reproduction or general benchmark claim.
+- `swm_program` is deterministic on this toy policy once rules are learned; 100% here shows the executable-skill path works, **not** that a model discovered the rules or that NeoCognition's numbers were reproduced.
 
 ## Honest limitations (v0.1)
 

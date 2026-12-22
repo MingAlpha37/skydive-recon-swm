@@ -1,0 +1,27 @@
+{
+  "environment": "Northstar HVAC Supply synthetic AP job",
+  "surface": "submit_bill_decision",
+  "agent_egocentric_view": {
+    "input_bill_fields": [
+      "vendor_id/vendor_name",
+      "invoice_number/invoice_date",
+      "amount/currency",
+      "category/description",
+      "po_number",
+      "receiving_report_attached"
+    ],
+    "actions": [
+      "submit_decision(bill, decision_json)"
+    ],
+    "observation": "apprentice: Review(passed, expected, feedback, lesson); expert: score after freeze",
+    "known_account_codes": [
+      "6100_OFFICE",
+      "6200_SOFTWARE",
+      "6300_UTILITIES",
+      "6400_REPAIRS",
+      "6500_EQUIPMENT",
+      "6600_FREIGHT"
+    ]
+  },
+  "learned_interface_notes": []
+}

@@ -1,0 +1,37 @@
+{
+  "method": "swm_assist",
+  "apprentice": {
+    "tasks": 0
+  },
+  "apprentice_mode": "oracle-seed",
+  "note": "oracle-seed is an execution-only ablation; apprentice metrics are empty/0 and do not measure model learning cost.",
+  "expert": {
+    "tasks": 5,
+    "passed": 5,
+    "pass_rate": 1.0,
+    "mean_partial_score": 1.0,
+    "reason_code_accuracy": 1.0,
+    "valid_json_rate": 1.0,
+    "model_calls": 5,
+    "model_call_rate": 1.0,
+    "mean_prompt_chars_for_model_calls": 3112.6,
+    "total_generation_tokens_reported": 1561,
+    "total_generation_seconds_reported": 293.546,
+    "sum_agent_latency_s": 293.586,
+    "mean_agent_latency_s": 58.7173,
+    "swm_skill_handled": 0,
+    "swm_skill_abstained": 0
+  },
+  "memory_after_apprentice": {
+    "kind": "swm_like",
+    "vendor_rules": 8,
+    "category_rules": 6,
+    "has_approval": true,
+    "has_po": true,
+    "has_receiving": true,
+    "has_duplicate": true,
+    "ledger_entries": 30,
+    "skill_runs": 0,
+    "episodes": 33
+  }
+}

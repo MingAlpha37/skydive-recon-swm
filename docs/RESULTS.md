@@ -60,4 +60,66 @@ Artifacts: [`experiments/live-probe-budget640/`](../experiments/live-probe-budge
 
 ## Pilot 02 — budget-extended live run (max_new_tokens=640), 5 diagnostic expert tasks
 
-_This run was launched after Pilot 01. Artifacts will appear under `experiments/live-pilot-02-budget640/` when complete; see the next section for recorded results._
+Artifacts: [`experiments/live-pilot-02-budget640/`](../experiments/live-pilot-02-budget640). Same oracle-seeded setup; `max_new_tokens=640`, `effort=none`, greedy; tasks `exp-005` (cloud $750, owner/EXEMPT), `exp-018` (freight $2500 with PO, owner/EXEMPT), `exp-019` (unapproved vendor, reject), `exp-022` (missing PO, hold), `exp-024` (duplicate with missing PO, reject duplicate). Hand-picked diagnostic slice, **n=5**.
+
+| Method | Pass (strict) | Valid JSON | Model calls | Mean prompt chars (model calls) | Reported generated tokens | Reported generation seconds | Mean agent latency | Skill handled / abstained |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| raw | **1/5** | 4/5 | 5/5 | 1,641.2 | 2,151 | 404.55 s | 80.92 s | — |
+| notes | **2/5** (one accidental fallback hold) | 1/5 | 5/5 | 9,734.2 | 2,790 | 527.12 s | 105.44 s | — |
+| swm_assist | **5/5** | 5/5 | 5/5 | 3,112.6 | 1,561 | 293.55 s | 58.72 s | — |
+| swm_program | **5/5** | 5/5 | **0/5** | 0 | 0 | 0 | 0.0005 s | **5 / 0** |
+
+### Per-task detail
+
+| Task (expected) | raw observed | notes observed | swm_assist observed | swm_program |
+|---|---|---|---|---|
+| exp-005 cloud $750 → approve/6200_SOFTWARE/EXEMPT/owner | hit 640-token cap, no JSON → fallback hold (invalid) | hit cap → fallback hold (invalid) | **approve/6200_SOFTWARE/EXEMPT/owner** (304 tok,57.2s) | **same, no model call** |
+| exp-018 freight $2500 w/PO → approve/6600_FREIGHT/EXEMPT/owner | valid JSON but **hold/MISSING_RECEIVING_REPORT** (wrong; freight/service does not require receiving report) | hit cap → fallback hold (invalid) | **approve/6600_FREIGHT/EXEMPT/owner** (240 tok,45.1s) | **same** |
+| exp-019 unapproved vendor → reject/VENDOR_NOT_APPROVED | valid JSON **hold/MISSING_PO,MISSING_RECEIVING_REPORT** (wrong: cannot identify unapproved vendor) | valid JSON **reject/VENDOR_NOT_APPROVED** (230 tok,44.3s; correct) | **reject/VENDOR_NOT_APPROVED** (210 tok,39.7s) | **same** |
+| exp-022 missing PO → hold/MISSING_PO | valid JSON hold with extra reasons (decision correct) | hit cap → fallback hold; counted pass only by fallback, invalid | **hold/MISSING_PO** (417 tok,78.7s) | **same** |
+| exp-024 duplicate w/ missing PO → reject/DUPLICATE_INVOICE | valid JSON **hold/MISSING_PO,MISSING_RECEIVING_REPORT** (wrong: no ledger memory) | hit cap → fallback hold (invalid) | **reject/DUPLICATE_INVOICE** (390 tok,72.8s) | **same** |
+
+### What this pilot suggests — and what it does NOT prove
+
+**Signal (small, diagnostic, vendor-inspired but our own task):**
+
+- The same base model with a concise, filtered, typed symbolic context (`swm_assist`) produced valid JSON and correct strict decisions on all five held-out diagnostic bills, including rules that raw missed: freight is exempt from receiving-report requirement, unapproved vendor must reject, duplicate ledger match overrides missing-PO hold. Raw got only one strict pass (and that one included extra reason codes but decision matched); notes got at most one genuine valid correct answer.
+- Structured context used roughly **3.1k prompt chars** vs notes **9.7k**, generated **1,561 vs 2,790 tokens**, and finished **293.5s vs 527.1s reported generation**. Notes were not merely less accurate; they were much longer/noisier and repeatedly exceeded the output budget in thinking. This is consistent with the SWM hypothesis that compression/typed retrieval matters for reliability and cost at inference time.
+- Executable skill (`swm_program`) answered all five exactly with **zero model calls**, because the relevant learned rules were all present. It also abstained correctly when knowledge was missing during early apprentice checks (`tests/test_swm_memory.py`). This validates the external-memory/execution mechanism end-to-end in our toy world.
+- Trace inspection: `swm_assist` on exp-024 explicitly connected V004 approved, ledger already saw V004/NOR-A009, duplicate rule after vendor approval, duplicate reject; then emitted JSON. On exp-018 it overrode the raw model's generic “missing receiving report” instinct using the learned category rules. This is the kind of System2→externalized rule application the official article describes qualitatively.
+
+**Critical limitations / alternative explanations:**
+
+1. **Only 5 hand-picked expert tasks, one greedy run.** A 5/5 vs 1–2/5 difference is a pilot signal (Fisher-style intuition: promising), not an estimate of general accuracy. No confidence intervals, no full24 set, no repeated trials/pass^k.
+2. **Memory content asymmetry is by construction.** `swm_assist` got compact, filtered, typed rules plus explicit relevant ledger status compiled from reviewer `rule_updates`. Notes got the same apprentice reviews only as growing natural-language Markdown. We tested “typed retrieval/execution vs raw notes storage”, not equal-quality automatic learning. A stronger summarization/retrieval baseline might close part of the gap.
+3. **Oracle-seeded apprenticeship.** No model solved33 apprentice tasks; reviewer labels directly compiled both memories. We cannot claim recursive self-improvement, learning-cost reduction, apprentice speedup, or anything about Inkling's apprentice-phase ability.
+4. **This is not Inkling 2 Mini's official SWM result.** The model did show 5/5 when given our structured context; that is evidence the base model can use such context, not that NeoCognition's unpublished system/numbers reproduced. It is also not a comparison to Skydive; no Skydive model/product was run.
+5. **Tiny synthetic policy.** Rules were designed to be representable as our schema; naturally favourable to symbolic knowledge. Real accounting is far messier, includes images/PDFs/ERP state, exceptions, ambiguity and human judgment. Our composite skill is hand-coded and fully knows the rule priority for its covered branches.
+6. **Model/runtime artifacts.** Raw hit token cap once even at640 and notes four times; throughput ~4–5tok/s on dequantized BF16 shared GPUs. The token counts/latency reflect our reference path and verbose thinking, not official production efficiency. No dollar-cost or energy claim.
+7. **No independent grading of hidden intent.** Auto-grader checks fields from our own hidden policy. We could have made a rule too arbitrary; our results only concern this constructed job.
+
+### Preliminary takeaway
+
+Under this narrow protocol, **external symbolic memory was useful in two distinct ways**: (1) supplying compact, correctly scoped job knowledge let a small open-weight model reliably answer held-out decisions it otherwise mishandled; (2) once rules were executable, the programmatic skill handled routine covered bills without any model call. This is a promising mechanism-level proof-of-concept in the direction NeoCognition describes. It is **not** an official replication, not a benchmark result, and needs more tasks, repeated attempts, stronger notes baselines, real GUI/multimodal tasks and held-out company/policy shifts.
+
+## Reproduce
+
+Offline plumbing:
+
+```bash
+export PYTHONPATH=src
+python -m unittest discover -s tests -v
+node tests/test_cua_bridge.mjs
+python -m swm_repro.cli run --backend mock --out runs/mock-smoke
+```
+
+Live (requires our gateway or any compatible `/generate` server):
+
+```bash
+python -u -m swm_repro.cli run --backend inkling --base-url http://127.0.0.1:18080 \
+  --apprentice-mode oracle-seed --expert-ids exp-005,exp-018,exp-019,exp-022,exp-024 \
+  --methods raw notes swm_assist swm_program --max-new-tokens 640 --effort none \
+  --out runs/live-pilot-02-budget640
+```
+
+Gateway smoke evidence is in [`evidence/gateway_smoke.json`](../evidence/gateway_smoke.json) (server path redacted).

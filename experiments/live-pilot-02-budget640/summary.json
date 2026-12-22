@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "backend": "inkling",
+    "base_url": "http://127.0.0.1:18080",
+    "methods": [
+      "raw",
+      "notes",
+      "swm_assist",
+      "swm_program"
+    ],
+    "max_new_tokens": 640,
+    "reasoning_effort": "none",
+    "notes_max_chars": 8000,
+    "apprentice_mode": "oracle-seed",
+    "expert_ids": [
+      "exp-005",
+      "exp-018",
+      "exp-019",
+      "exp-022",
+      "exp-024"
+    ],
+    "started_at": "2026-12-22T21:26:05+0800",
+    "disclaimer": "Unofficial SWM-like toy prototype. Mock backend is plumbing only. Not ApprenticeBench/Skydive reproduction.",
+    "finished_at": "2026-12-22T21:46:30+0800"
+  },
+  "summaries": {
+    "raw": {
+      "method": "raw",
+      "apprentice": {
+        "tasks": 0
+      },
+      "apprentice_mode": "oracle-seed",
+      "note": "oracle-seed is an execution-only ablation; apprentice metrics are empty/0 and do not measure model learning cost.",
+      "expert": {
+        "tasks": 5,
+        "passed": 1,
+        "pass_rate": 0.2,
+        "mean_partial_score": 0.2,
+        "reason_code_accuracy": 0.0,
+        "valid_json_rate": 0.8,
+        "model_calls": 5,
+        "model_call_rate": 1.0,
+        "mean_prompt_chars_for_model_calls": 1641.2,
+        "total_generation_tokens_reported": 2151,
+        "total_generation_seconds_reported": 404.551,
+        "sum_agent_latency_s": 404.598,
+        "mean_agent_latency_s": 80.9195,
+        "swm_skill_handled": 0,
+        "swm_skill_abstained": 0
+      },
+      "memory_after_apprentice": {
+        "kind": "none"
+      }
+    },
+    "notes": {
+      "method": "notes",
+      "apprentice": {
+        "tasks": 0
+      },
+      "apprentice_mode": "oracle-seed",
+      "note": "oracle-seed is an execution-only ablation; apprentice metrics are empty/0 and do not measure model learning cost.",
+      "expert": {
+        "tasks": 5,
+        "passed": 2,
+        "pass_rate": 0.4,
+        "mean_partial_score": 0.4,
+        "reason_code_accuracy": 0.2,
+        "valid_json_rate": 0.2,
+        "model_calls": 5,
+        "model_call_rate": 1.0,
+        "mean_prompt_chars_for_model_calls": 9734.2,
+        "total_generation_tokens_reported": 2790,
+        "total_generation_seconds_reported": 527.116,
+        "sum_agent_latency_s": 527.18,
+        "mean_agent_latency_s": 105.4359,
+        "swm_skill_handled": 0,
+        "swm_skill_abstained": 0
+      },
+      "memory_after_apprentice": {
+        "kind": "notes",
+        "entries": 33,
+        "chars": 8052,
+        "estimated_tokens": 2013
+      }
+    },
+    "swm_assist": {
+      "method": "swm_assist",
+      "apprentice": {
+        "tasks": 0
+      },
+      "apprentice_mode": "oracle-seed",
+      "note": "oracle-seed is an execution-only ablation; apprentice metrics are empty/0 and do not measure model learning cost.",
+      "expert": {
+        "tasks": 5,
+        "passed": 5,
+        "pass_rate": 1.0,
+        "mean_partial_score": 1.0,
+        "reason_code_accuracy": 1.0,
+        "valid_json_rate": 1.0,
+        "model_calls": 5,
+        "model_call_rate": 1.0,
+        "mean_prompt_chars_for_model_calls": 3112.6,
+        "total_generation_tokens_reported": 1561,
+        "total_generation_seconds_reported": 293.546,
+        "sum_agent_latency_s": 293.586,
+        "mean_agent_latency_s": 58.7173,
+        "swm_skill_handled": 0,
+        "swm_skill_abstained": 0
+      },
+      "memory_after_apprentice": {
+        "kind": "swm_like",
+        "vendor_rules": 8,
+        "category_rules": 6,
+        "has_approval": true,
+        "has_po": true,
+        "has_receiving": true,
+        "has_duplicate": true,
+        "ledger_entries": 30,
+        "skill_runs": 0,
+        "episodes": 33
+      }
+    },
+    "swm_program": {
+      "method": "swm_program",
+      "apprentice": {
+        "tasks": 0
+      },
+      "apprentice_mode": "oracle-seed",
+      "note": "oracle-seed is an execution-only ablation; apprentice metrics are empty/0 and do not measure model learning cost.",
+      "expert": {
+        "tasks": 5,
+        "passed": 5,
+        "pass_rate": 1.0,
+        "mean_partial_score": 1.0,
+        "reason_code_accuracy": 1.0,
+        "valid_json_rate": 1.0,
+        "model_calls": 0,
+        "model_call_rate": 0.0,
+        "mean_prompt_chars_for_model_calls": 0,
+        "total_generation_tokens_reported": 0,
+        "total_generation_seconds_reported": 0.0,
+        "sum_agent_latency_s": 0.003,
+        "mean_agent_latency_s": 0.0005,
+        "swm_skill_handled": 5,
+        "swm_skill_abstained": 0
+      },
+      "memory_after_apprentice": {
+        "kind": "swm_like",
+        "vendor_rules": 8,
+        "category_rules": 6,
+        "has_approval": true,
+        "has_po": true,
+        "has_receiving": true,
+        "has_duplicate": true,
+        "ledger_entries": 30,
+        "skill_runs": 5,
+        "episodes": 33
+      }
+    }
+  }
+}
