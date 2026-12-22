@@ -37,6 +37,7 @@ Read first:
 - [DSH / DSH CUA integration](docs/DSH_CUA_INTEGRATION.md) — roles, verified capabilities and blockers.
 - [Deployment notes from our live run](docs/DEPLOYMENT_NOTES.md) — why our Transformers path is slow, how the native-quantized alternatives fit, and runtime caveats.
 - [Pilot results & limitations](docs/RESULTS.md) — what we actually ran.
+- [Roadmap](docs/ROADMAP.md) — how to turn this toy proof-of-concept into stronger evidence.
 
 ---
 
