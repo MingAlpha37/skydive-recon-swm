@@ -102,6 +102,33 @@ Artifacts: [`experiments/live-pilot-02-budget640/`](../experiments/live-pilot-02
 
 Under this narrow protocol, **external symbolic memory was useful in two distinct ways**: (1) supplying compact, correctly scoped job knowledge let a small open-weight model reliably answer held-out decisions it otherwise mishandled; (2) once rules were executable, the programmatic skill handled routine covered bills without any model call. This is a promising mechanism-level proof-of-concept in the direction NeoCognition describes. It is **not** an official replication, not a benchmark result, and needs more tasks, repeated attempts, stronger notes baselines, real GUI/multimodal tasks and held-out company/policy shifts.
 
+### Follow-up: `swm_assist` on the full 24-task expert set (live neural run)
+
+Because Pilot 02's neural result used only five hand-picked tasks, we ran `swm_assist` on **all 24 expert tasks** under the same oracle-seeded protocol, live Inkling 2 Mini gateway, greedy decoding, `max_new_tokens=640`, `reasoning_effort="none"`.
+
+Artifacts: [`experiments/live-full24-swm-assist/`](../experiments/live-full24-swm-assist).
+
+| Metric | Result |
+|---|---:|
+| Strict passes | **24 / 24 (100%)** |
+| Valid typed JSON | **24 / 24** |
+| Exact reason_codes match | **24 / 24** |
+| Base-model calls | 24 / 24 (no fallback/abstain shortcut) |
+| Mean prompt chars | 3,108.8 |
+| Reported generated tokens | 6,596 total; mean 274.8; min 170; max 436 (all below cap 640) |
+| Reported generation time | 1,241.69 s total; agent mean latency 51.75 s |
+
+The 24 bills cover every category/account/tax mapping, manager/owner boundary, utility PO exemption, unapproved-vendor rejection in mixed cases, missing PO, missing receiving report, freight/service receiving non-requirement, duplicate-over-missing-PO priority and vendor-over-document priority. All outputs were valid JSON without hitting the token cap; every strict field (decision, expense_account, tax_code, approver) and every reason-code set matched our synthetic grader.
+
+**What it means:** this is stronger evidence that, once job knowledge has been compiled into a compact typed store and presented relevantly, this small open model can apply it reliably across the designed expert set. It rules out “the five-task Pilot 02 result was just luck on those particular tasks” as an explanation for `swm_assist` on this toy benchmark.
+
+**What it still does not mean:**
+
+- Still **oracle-seeded**: the model did not solve the 33 apprentice tasks; typed reviewer feedback compiled the store directly. This measures expert-time use of structured memory, not learning autonomy or total cost.
+- **Not a head-to-head full24 comparison:** raw and notes were only run on the five-task slice. We must not place full24 swm_assist 24/24 beside raw's five-task 1/5 as if they were the same sample. A fair full neural matrix (raw, stronger summarized notes, all expert tasks, multiple trials) remains future work.
+- The store was deliberately scoped to this synthetic policy; the model still spent 170–436 tokens on verbalized thinking per call at ~4–5 tok/s on our slow reference runtime. No claim about official speed/token efficiency.
+- Not NeoCognition's SWM, not their benchmark/numbers, not Skydive.
+
 ### Deterministic executable-skill check on the full expert set
 
 After Pilot 02 we also ran `swm_program` alone with oracle-seeded memory on **all 24 expert tasks** (still zero base-model calls because every bill was handled by the learned-rule composite skill):

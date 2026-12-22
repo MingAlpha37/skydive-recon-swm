@@ -14,7 +14,7 @@ This is a research log, not a product roadmap promising official SWM parity. Pri
 
 ## P1 — make the experiment harder to fool
 
-3. **Full neural matrix.** Run raw/notes/swm_assist on all24 expert tasks and ideally multiple independent jobs. Our published live neural result is only five hand-picked tasks, one greedy run; the full24 result so far is deterministic `swm_program` only.
+3. **Full neural matrix.** `swm_assist` has now been run on all24 expert tasks (24/24 strict, valid, exact reasons; oracle-seeded). Still run raw and notes on the same full24 set, ideally multiple independent jobs/trials, for a fair head-to-head matrix. The raw/notes neural evidence remains only the five-task diagnostic slice; do not compare unequal subsets as a headline win.
 4. **Stronger notes baseline.** Add (a) periodic LLM summarization/consolidation with a token budget, (b) retrieval of top-k similar notes, (c) structured Markdown templates the model may write. Compare against compact typed SWM context. This tests whether our observed gap is symbolic structure/execution or simply bad note administration.
 5. **Weaker/more realistic feedback compiler.** Replace reviewer-emitted typed `rule_updates` with raw human-style critiques/trajectory diffs; have an LLM extract candidate rules, validate against replays, detect conflicts and require review. Measure extraction precision/recall and cost. This is the real continual-learning bottleneck.
 6. **Move beyond a hand-authored skill.** Add a small domain-specific skill format (typed parameters, preconditions, ordered checks, exception branches) and let the agent synthesize/refine skills from accepted rules/trajectories; regression-test old episodes before promotion. Compare fixed `process_bill_v1` vs generated skills.
@@ -37,4 +37,3 @@ This is a research log, not a product roadmap promising official SWM parity. Pri
 - Chasing NeoCognition's undisclosed 72–76%/80–86%/1/90 cost numbers as if comparable.
 - Claiming Skydive parity or reverse-engineering OpenAI's model from our DSH CUA harness.
 - Turning a five-task toy pilot into headline state-of-the-art claims.
-

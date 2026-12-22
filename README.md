@@ -117,6 +117,7 @@ See [docs/RESULTS.md](docs/RESULTS.md) for exact protocol, raw artifacts and int
 | swm_program | **5/5** | 5/5 | **0/5** | 0.0005 s |
 
   The structured-context method used ~3.1k prompt chars vs ~9.7k for notes and produced correct decisions on cases raw missed (unapproved-vendor rejection, freight receiving-report exemption, duplicate-over-missing-PO priority). **n=5, hand-picked, one greedy run, oracle-seeded, typed feedback compiled by our reviewer** — a promising toy mechanism signal, not an official reproduction or general benchmark claim.
+- **Full-expert follow-up (`swm_assist`, live neural, oracle-seeded, greedy, max640):** **24/24 strict pass, valid JSON 24/24, exact reason codes 24/24**, mean 274.8 generated tokens (max436 < cap), mean latency51.75s on our slow reference gateway. This extends the structured-memory signal to the complete designed expert set; raw/notes were not run on full24, so this is not a full head-to-head matrix. See [RESULTS.md](docs/RESULTS.md).
 - `swm_program` is deterministic on this toy policy once rules are learned; 100% here shows the executable-skill path works, **not** that a model discovered the rules or that NeoCognition's numbers were reproduced.
 
 ## Honest limitations (v0.1)
