@@ -22,6 +22,7 @@ DSH CUA is a separately gated hands/eyes layer; it is not required for the offli
 ```
 
 - **A self-contained synthetic job**: 33 apprentice bills + 24 expert bills for a made-up HVAC supplier. Hidden policies cover approved vendors, duplicates, PO requirement (with utility exemption), receiving reports, coding/tax, manager vs owner approval and rule priority.
+- **A tiny local mock ERP UI/API** (`python -m swm_repro.mock_erp --port 8765`) for a future DSH CUA-driven form review; headless HTTP tests pass, live GUI interaction still awaits an unlocked, permitted desktop.
 - **Four matched methods**: `raw`, `notes`, `swm_assist`, `swm_program`.
 - **A SWM-like store**: `map.json`, `knowledge.json`, `ledger.json`, `skills.json` + per-episode provenance. It is external to model weights and survives model swaps.
 - **One hand-authored executable skill** (`process_bill_v1`) that consumes learned rules and abstains if knowledge is missing. It is not autonomous DSL synthesis; see scope below.
@@ -102,7 +103,7 @@ The gateway is only a base-model endpoint; it has **no agent tools, no SWM, no m
 
 See [docs/RESULTS.md](docs/RESULTS.md) for exact protocol, raw artifacts and interpretation. The short version:
 
-- **Offline:** 10 Python unit tests + Node CUA-bridge preflight test pass; mock backend runs end-to-end and is explicitly non-evidence of learning.
+- **Offline:** 13 Python unit tests (including the mock ERP HTML/JSON surface) + Node CUA-bridge preflight test pass; mock backend runs end-to-end and is explicitly non-evidence of learning.
 - **Live gateway:** persistent localhost HTTP gateway loaded in ~14.5s; `/health`, `/generate`, OpenAI-compatible minimal endpoint implemented; SSH-tunnel smoke test answered 17×23→391, 58 tokens/12.47s (~4.65 tok/s, BF16-dequantized Transformers reference path, not native-quantized speed).
 - **Pilot 01 (max_new_tokens=180, 8 hand-picked expert bills):** a negative deployment finding — all three neural methods exhausted the cap inside the thinking channel, valid JSON=0/8. Our fallback `hold` produced accidental passes on two expected-hold bills. Do not read those as model success.
 - **Pilot 02 (max_new_tokens=640, 5 diagnostic expert bills, oracle-seeded memory):**

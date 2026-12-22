@@ -31,7 +31,9 @@ DSH agent or a reviewed action plan → cua_run_code → native windows
   - provider presence/capability inspection: verified (see `evidence/dsh_cua_preflight.json`);
   - bridge preflight against real provider: would block with `SESSION_LOCKED`;
   - bridge unit test with fake providers: passed (`tests/test_cua_bridge.mjs`);
-  - **live DSH CUA GUI action: not yet verified**.
+- **live DSH CUA GUI action: not yet verified**.
+
+Later recheck (same round): the published `cua_bridge.mjs` was actually imported inside DSH `cua_run_code` and `preflight(cua)` executed against the real provider. It returned `{ok:false, issues:[SESSION_LOCKED, ACCESSIBILITY_PERMISSION_FALSE, SCREEN_RECORDING_PERMISSION_FALSE]}`; recorded in `evidence/dsh_cua_bridge_preflight_actual.json`. This verifies the module loads/runs under DSH and enforces the gate; `runAllowlistedPlan` was never called.
 
 To enable a live CUA test, the user needs to unlock the desktop and grant/check accessibility and screen recording permissions (or run in an unlocked, permitted test session). Then run the supplied DSH skill on a window we opened ourselves, starting read-only.
 
@@ -40,6 +42,8 @@ To enable a live CUA test, the user needs to unlock the desktop and grant/check 
 - `integrations/dsh/skills/swm-repro/SKILL.md`: instructions for a DSH agent to check the gateway, run the harness, and use CUA only behind a reviewed gate.
 - `integrations/dsh/cua_bridge.mjs`: `preflight(cua)` and a tiny allowlisted single-window action runner. Deny-by-default; no shell execution; no arbitrary app launching; no desktop-level system input.
 - `tests/test_cua_bridge.mjs`: dependency-free Node test with locked and good fake providers.
+- `integrations/dsh/plans/mock_erp_exp022.json`: intentionally read-only observe template for the next unlocked live run; not yet executed.
+- `src/swm_repro/mock_erp.py`: our synthetic one-bill ERP-like HTML/JSON fixture for that eventual live CUA demo. `PYTHONPATH=src python -m swm_repro.mock_erp --port 8765`, then open `http://127.0.0.1:8765/`. It is headlessly verified by 3 HTTP tests (GET page, wrong→correct JSON submit, form submit review), **not** a real Odoo app and not yet driven by live CUA.
 
 ## Security boundaries
 
@@ -58,4 +62,3 @@ To enable a live CUA test, the user needs to unlock the desktop and grant/check 
 5. Verify visible result, save a log/screenshot, close only windows we opened.
 
 Until those steps are executed, call the DSH CUA integration **scaffolded and preflight-tested**, not live-verified.
-

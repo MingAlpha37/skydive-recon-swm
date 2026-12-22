@@ -102,6 +102,14 @@ Artifacts: [`experiments/live-pilot-02-budget640/`](../experiments/live-pilot-02
 
 Under this narrow protocol, **external symbolic memory was useful in two distinct ways**: (1) supplying compact, correctly scoped job knowledge let a small open-weight model reliably answer held-out decisions it otherwise mishandled; (2) once rules were executable, the programmatic skill handled routine covered bills without any model call. This is a promising mechanism-level proof-of-concept in the direction NeoCognition describes. It is **not** an official replication, not a benchmark result, and needs more tasks, repeated attempts, stronger notes baselines, real GUI/multimodal tasks and held-out company/policy shifts.
 
+### Deterministic executable-skill check on the full expert set
+
+After Pilot 02 we also ran `swm_program` alone with oracle-seeded memory on **all 24 expert tasks** (still zero base-model calls because every bill was handled by the learned-rule composite skill):
+
+- strict passes: **24/24**; valid typed outputs: 24/24; skill handled **24**, abstained **0**; model calls **0**.
+- artifacts: [`experiments/swm-program-full24/`](../experiments/swm-program-full24).
+- This is a deterministic consistency check that the hand-authored skill mirrors the toy policy for all covered branches, including utility PO exemption, receiving-report threshold, vendor/duplicate priority and owner/manager boundary. **It is not model performance and not a held-out learning result**: the same oracle-typed rules seeded the skill, and the skill was authored by us with knowledge of this policy. Raw/notes/swm_assist were not run on all24 due to the ~1–2 minute per-call reference runtime and research budget; treating the five-task neural pilot as representative would be overclaiming.
+
 ## Reproduce
 
 Offline plumbing:

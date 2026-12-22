@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-22T21:55:00+08:00",
+  "where": "Inside DSH 0.3.0-rc.4 cua_run_code, importing the published integrations/dsh/cua_bridge.mjs",
+  "call": "await bridge.preflight(cua)",
+  "result": {
+    "ok": false,
+    "issues": ["SESSION_LOCKED", "ACCESSIBILITY_PERMISSION_FALSE", "SCREEN_RECORDING_PERMISSION_FALSE"],
+    "platform": "windows",
+    "sessionLocked": true,
+    "permissions": {"accessibility": false, "screenRecording": false},
+    "systemInput": true
+  },
+  "interpretation": "Our bridge module was actually imported and executed against the real DSH CUA provider. It correctly refused to proceed because the session was locked and permissions were false. runAllowlistedPlan was not called; no UI input was sent.",
+  "next_requirement": "User unlocks the Windows desktop session and grants/checks accessibility + screen recording permissions, then reruns preflight and a tiny read-only observe on a window opened for this purpose."
+}
+

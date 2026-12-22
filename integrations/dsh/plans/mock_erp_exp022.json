@@ -1,0 +1,26 @@
+{
+  "status": "template_not_yet_executed_live",
+  "why_not_executed": "DSH CUA reported sessionLocked=true and accessibility/screenRecording=false on 2026-12-22; no UI input was attempted.",
+  "preconditions": [
+    "desktop unlocked",
+    "DSH cua preflight ok=true",
+    "mock ERP server started on localhost",
+    "browser window opened by us at http://127.0.0.1:8765/ is the only intended target"
+  ],
+  "model_generated_decisions_file": "runs/live-pilot-02-budget640/swm_assist/episodes.jsonl",
+  "synthetic_bill": "exp-022 (expected hold / MISSING_PO)",
+  "reviewed_observation_plan": {
+    "app": "<exact browser app name returned by cua.findApps/listApps on your host>",
+    "windowIndex": 0,
+    "actions": [
+      {"op": "observe"}
+    ]
+  },
+  "safety": [
+    "This template intentionally contains only read-only observe.",
+    "Do not paste model output or bill text into a shell; mock ERP form fields are fixed and bounded.",
+    "After observation, choose element IDs from the fresh accessibility snapshot; never invent IDs.",
+    "For write actions, use only background invoke/setValue on this window, re-observe after each action, verify visible reviewer result, then close only the window we opened."
+  ]
+}
+
