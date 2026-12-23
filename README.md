@@ -22,7 +22,7 @@ DSH CUA is a separately gated hands/eyes layer; it is not required for the offli
 ```
 
 - **A self-contained synthetic job**: 33 apprentice bills + 24 expert bills for a made-up HVAC supplier. Hidden policies cover approved vendors, duplicates, PO requirement (with utility exemption), receiving reports, coding/tax, manager vs owner approval and rule priority.
-- **A tiny local mock ERP UI/API** (`python -m swm_repro.mock_erp --port 8765`) for a future DSH CUA-driven form review; headless HTTP tests pass, live GUI interaction still awaits an unlocked, permitted desktop.
+- **A tiny local mock ERP UI/API** (`python -m swm_repro.mock_erp --port 8765`) for browser/CUA form-review experiments. Headless HTTP tests pass. On 2026-12-23 the **ego-browser agent-managed browser lane** drove it end-to-end while native DSH CUA was still session-locked: selected `hold`, entered `MISSING_PO`, submitted, observed `Passed: True (score 1.0)`, screenshot saved, TaskSpace closed. This is browser-only execution, **not native DSH CUA**; see [`integrations/ego/README.md`](integrations/ego/README.md).
 - **Four matched methods**: `raw`, `notes`, `swm_assist`, `swm_program`.
 - **A SWM-like store**: `map.json`, `knowledge.json`, `ledger.json`, `skills.json` + per-episode provenance. It is external to model weights and survives model swaps.
 - **One hand-authored executable skill** (`process_bill_v1`) that consumes learned rules and abstains if knowledge is missing. It is not autonomous DSL synthesis; see scope below.
@@ -35,6 +35,7 @@ Read first:
 - [Scope & official source notes](docs/OFFICIAL_SOURCES_AND_SCOPE.md) — exactly what we borrow, what we invent, and why this is not NeoCognition's SWM.
 - [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md) — rules, dataset construction, methods, metrics, oracle-seeded ablation.
 - [DSH / DSH CUA integration](docs/DSH_CUA_INTEGRATION.md) — roles, verified capabilities and blockers.
+- [ego-browser alternative execution lane](integrations/ego/README.md) — works for our web fixture while native CUA is locked; scope and isolation caveats.
 - [Deployment notes from our live run](docs/DEPLOYMENT_NOTES.md) — why our Transformers path is slow, how the native-quantized alternatives fit, and runtime caveats.
 - [Pilot results & limitations](docs/RESULTS.md) — what we actually ran.
 - [Roadmap](docs/ROADMAP.md) — how to turn this toy proof-of-concept into stronger evidence.

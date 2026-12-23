@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-12-23T09:16:00+08:00",
+  "execution_lane": "ego-browser 0.6.5.39 (ego lite), Chromium 158.0.8127.89, embedded Node v26.13.0",
+  "not_native_dsh_cua": true,
+  "dsh_cua_at_same_period": {"sessionLocked": true, "permissions": {"accessibility": false, "screenRecording": false}},
+  "task_space": {"name": "swm-mock-erp-ego-20261223", "createdBy": "agent", "ownership": "agent", "final_state": "closed"},
+  "fixture": "our synthetic http://127.0.0.1:8765/ mock ERP, bill exp-022",
+  "actions": [
+    "createTaskSpace + page.goto mock ERP",
+    "page.snapshot() and page.snapshot({scope:'full_page'})",
+    "selectOption select[name=decision] -> hold",
+    "fill input[name=reason_codes] -> MISSING_PO",
+    "click button 'Submit bill decision'; waitForSelector('#review')",
+    "full-page snapshot + screenshot",
+    "task.finish({keep:[]}); TaskSpace closed"
+  ],
+  "observed_reviewer": {
+    "passed_text": "Passed: True (score 1.0)",
+    "expected_decision_text": "Expected decision: hold; reason_codes: MISSING_PO",
+    "lesson_contains": "requires a PO for non-utility purchases of $1,000 or more; put the bill on hold if it is missing"
+  },
+  "screenshot": "evidence/ego_mock_erp_passed.png",
+  "cleanup": "our mock ERP process on port 8765 was stopped; TaskSpace closed with keep=[]",
+  "scope_limit": "Alternative browser-only lane for web UI. No native Windows window/accessibility/OS input was used or verified; does not clear DSH CUA native live-UI blocker. TaskSpace is application-level isolation, not a verified VM/container/network sandbox."
+}

@@ -11,6 +11,7 @@ This is a research log, not a product roadmap promising official SWM parity. Pri
    - start with read-only `observe` via `cua_run_code` and `integrations/dsh/plans/mock_erp_exp022.json`;
    - only then consider background `invoke`/`setValue` to submit the SWM decision, re-observe, verify visible `Passed: True`, capture a screenshot, close the window we opened.
 2. Record exact screenshots/accessibility snippets and a DSH trace. Until then call CUA “bridge executed in preflight, live UI unverified”.
+   - **Alternative already verified (web-only):** ego-browser agent TaskSpace operated the mock ERP end-to-end while DSH CUA stayed locked (see `integrations/ego/README.md` and `evidence/ego_browser_mock_erp_actual.json`). Continue browser experiments there if the native desktop stays unavailable; keep the labels distinct. Native CUA is still needed to claim anything about arbitrary desktop windows/OS input.
 
 ## P1 — make the experiment harder to fool
 

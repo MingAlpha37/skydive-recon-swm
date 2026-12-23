@@ -62,3 +62,9 @@ To enable a live CUA test, the user needs to unlock the desktop and grant/check 
 5. Verify visible result, save a log/screenshot, close only windows we opened.
 
 Until those steps are executed, call the DSH CUA integration **scaffolded and preflight-tested**, not live-verified.
+
+## Alternative browser-only lane verified 2026-12-23
+
+While native DSH CUA still reported `sessionLocked:true`, the installed **ego-browser** agent-managed browser (ego lite 0.6.5.39/Chromium158) successfully operated our synthetic mock ERP in a new agent-owned TaskSpace: it read the full accessibility snapshot, selected `decision=hold`, filled `reason_codes=MISSING_PO`, clicked submit, observed `Passed: True (score 1.0)`, saved a screenshot, closed the TaskSpace and we stopped the fixture server. Evidence: `evidence/ego_browser_mock_erp_actual.json`, `evidence/ego_mock_erp_passed.png`, scripts in `integrations/ego/`.
+
+This is **not** a native DSH CUA live GUI run: no host window/accessibility/OS input was exercised. It is an application-level agent browser workspace suitable for web UIs, not proof of VM/container/network isolation. It does provide a working way to continue web-only SWM experiments while the native desktop remains locked.
